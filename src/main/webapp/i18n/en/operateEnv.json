@@ -1,0 +1,32 @@
+{
+  "jhipsterSampleApplicationApp": {
+    "operateEnv": {
+      "home": {
+        "title": "Operate Envs",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Operate Env",
+        "createOrEditLabel": "Create or edit a Operate Env",
+        "notFound": "No Operate Envs found"
+      },
+      "created": "A new Operate Env is created with identifier {{ param }}",
+      "updated": "A Operate Env is updated with identifier {{ param }}",
+      "deleted": "A Operate Env is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Operate Env {{ id }}?"
+      },
+      "detail": {
+        "title": "Operate Env"
+      },
+      "id": "ID",
+      "name": "Name",
+      "type": "Type",
+      "describe": "Describe",
+      "resource": "Resource",
+      "help": {
+        "name": "环境名称",
+        "type": "环境类型",
+        "describe": "环境描述"
+      }
+    }
+  }
+}

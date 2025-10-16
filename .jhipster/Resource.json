@@ -1,0 +1,49 @@
+{
+  "annotations": {
+    "changelogDate": "20251016085455"
+  },
+  "applications": "*",
+  "documentation": "资源表",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "documentation": "资源名称",
+      "fieldName": "name",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "20"
+    },
+    {
+      "documentation": "资源标签",
+      "fieldName": "label",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "documentation": "资源类型 1-服务器节点",
+      "fieldName": "type",
+      "fieldType": "Integer"
+    }
+  ],
+  "name": "Resource",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "projectInfo",
+      "otherEntityRelationshipName": "resource",
+      "relationshipName": "projectInfo",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "operateEnv",
+      "otherEntityRelationshipName": "resource",
+      "relationshipName": "operateEnv",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

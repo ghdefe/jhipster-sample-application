@@ -1,0 +1,362 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-project-info-heading"
+        data-cy="ProjectInfoCreateUpdateHeading"
+        jhiTranslate="jhipsterSampleApplicationApp.projectInfo.home.createOrEditLabel"
+      >
+        Create or edit a Project Info
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="jhipsterSampleApplicationApp.projectInfo.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let projectCodeRef = editForm.get('projectCode')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_projectCode"
+            [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.projectCode' | translate"
+            jhiTranslate="jhipsterSampleApplicationApp.projectInfo.projectCode"
+            >Project Code</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="projectCode"
+            id="field_projectCode"
+            data-cy="projectCode"
+            formControlName="projectCode"
+          />
+          @if (projectCodeRef.invalid && (projectCodeRef.dirty || projectCodeRef.touched)) {
+            <div>
+              @if (editForm.get('projectCode')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              @if (editForm.get('projectCode')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '200' }"
+                  >This field cannot be longer than 200 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let projectNameRef = editForm.get('projectName')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_projectName"
+            [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.projectName' | translate"
+            jhiTranslate="jhipsterSampleApplicationApp.projectInfo.projectName"
+            >Project Name</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="projectName"
+            id="field_projectName"
+            data-cy="projectName"
+            formControlName="projectName"
+          />
+          @if (projectNameRef.invalid && (projectNameRef.dirty || projectNameRef.touched)) {
+            <div>
+              @if (editForm.get('projectName')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              @if (editForm.get('projectName')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+                  >This field cannot be longer than 50 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let projectNameZhRef = editForm.get('projectNameZh')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_projectNameZh"
+            [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.projectNameZh' | translate"
+            jhiTranslate="jhipsterSampleApplicationApp.projectInfo.projectNameZh"
+            >Project Name Zh</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="projectNameZh"
+            id="field_projectNameZh"
+            data-cy="projectNameZh"
+            formControlName="projectNameZh"
+          />
+          @if (projectNameZhRef.invalid && (projectNameZhRef.dirty || projectNameZhRef.touched)) {
+            <div>
+              @if (editForm.get('projectNameZh')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '200' }"
+                  >This field cannot be longer than 200 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let projectDescribeRef = editForm.get('projectDescribe')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_projectDescribe"
+            [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.projectDescribe' | translate"
+            jhiTranslate="jhipsterSampleApplicationApp.projectInfo.projectDescribe"
+            >Project Describe</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="projectDescribe"
+            id="field_projectDescribe"
+            data-cy="projectDescribe"
+            formControlName="projectDescribe"
+          />
+          @if (projectDescribeRef.invalid && (projectDescribeRef.dirty || projectDescribeRef.touched)) {
+            <div>
+              @if (editForm.get('projectDescribe')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '2000' }"
+                  >This field cannot be longer than 2000 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_tenantId"
+            [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.tenantId' | translate"
+            jhiTranslate="jhipsterSampleApplicationApp.projectInfo.tenantId"
+            >Tenant Id</label
+          >
+          <input type="number" class="form-control" name="tenantId" id="field_tenantId" data-cy="tenantId" formControlName="tenantId" />
+        </div>
+
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_groupId"
+            [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.groupId' | translate"
+            jhiTranslate="jhipsterSampleApplicationApp.projectInfo.groupId"
+            >Group Id</label
+          >
+          <input type="number" class="form-control" name="groupId" id="field_groupId" data-cy="groupId" formControlName="groupId" />
+        </div>
+
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_delFlag"
+            [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.delFlag' | translate"
+            jhiTranslate="jhipsterSampleApplicationApp.projectInfo.delFlag"
+            >Del Flag</label
+          >
+          <input type="number" class="form-control" name="delFlag" id="field_delFlag" data-cy="delFlag" formControlName="delFlag" />
+        </div>
+
+        @let createByIdRef = editForm.get('createById')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_createById"
+            [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.createById' | translate"
+            jhiTranslate="jhipsterSampleApplicationApp.projectInfo.createById"
+            >Create By Id</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="createById"
+            id="field_createById"
+            data-cy="createById"
+            formControlName="createById"
+          />
+          @if (createByIdRef.invalid && (createByIdRef.dirty || createByIdRef.touched)) {
+            <div>
+              @if (editForm.get('createById')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '40' }"
+                  >This field cannot be longer than 40 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let createByNameRef = editForm.get('createByName')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_createByName"
+            [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.createByName' | translate"
+            jhiTranslate="jhipsterSampleApplicationApp.projectInfo.createByName"
+            >Create By Name</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="createByName"
+            id="field_createByName"
+            data-cy="createByName"
+            formControlName="createByName"
+          />
+          @if (createByNameRef.invalid && (createByNameRef.dirty || createByNameRef.touched)) {
+            <div>
+              @if (editForm.get('createByName')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '40' }"
+                  >This field cannot be longer than 40 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_createTime"
+            [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.createTime' | translate"
+            jhiTranslate="jhipsterSampleApplicationApp.projectInfo.createTime"
+            >Create Time</label
+          >
+          <div class="d-flex">
+            <input
+              id="field_createTime"
+              data-cy="createTime"
+              type="datetime-local"
+              class="form-control"
+              name="createTime"
+              formControlName="createTime"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        @let lastModifierIdRef = editForm.get('lastModifierId')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_lastModifierId"
+            [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.lastModifierId' | translate"
+            jhiTranslate="jhipsterSampleApplicationApp.projectInfo.lastModifierId"
+            >Last Modifier Id</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="lastModifierId"
+            id="field_lastModifierId"
+            data-cy="lastModifierId"
+            formControlName="lastModifierId"
+          />
+          @if (lastModifierIdRef.invalid && (lastModifierIdRef.dirty || lastModifierIdRef.touched)) {
+            <div>
+              @if (editForm.get('lastModifierId')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '40' }"
+                  >This field cannot be longer than 40 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let lastModifierNameRef = editForm.get('lastModifierName')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_lastModifierName"
+            [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.lastModifierName' | translate"
+            jhiTranslate="jhipsterSampleApplicationApp.projectInfo.lastModifierName"
+            >Last Modifier Name</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="lastModifierName"
+            id="field_lastModifierName"
+            data-cy="lastModifierName"
+            formControlName="lastModifierName"
+          />
+          @if (lastModifierNameRef.invalid && (lastModifierNameRef.dirty || lastModifierNameRef.touched)) {
+            <div>
+              @if (editForm.get('lastModifierName')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '40' }"
+                  >This field cannot be longer than 40 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_lastModifyTime"
+            [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.lastModifyTime' | translate"
+            jhiTranslate="jhipsterSampleApplicationApp.projectInfo.lastModifyTime"
+            >Last Modify Time</label
+          >
+          <div class="d-flex">
+            <input
+              id="field_lastModifyTime"
+              data-cy="lastModifyTime"
+              type="datetime-local"
+              class="form-control"
+              name="lastModifyTime"
+              formControlName="lastModifyTime"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="field_resources" jhiTranslate="jhipsterSampleApplicationApp.projectInfo.resource">Resource</label>
+          <select
+            class="form-control"
+            id="field_resources"
+            data-cy="resource"
+            multiple
+            name="resources"
+            formControlName="resources"
+            [compareWith]="compareResource"
+          >
+            @for (resourceOption of resourcesSharedCollection; track $index) {
+              <option [ngValue]="resourceOption">{{ resourceOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

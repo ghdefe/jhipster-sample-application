@@ -1,0 +1,78 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (resource(); as resourceRef) {
+      <div>
+        <h2 data-cy="resourceDetailsHeading"><span jhiTranslate="jhipsterSampleApplicationApp.resource.detail.title">Resource</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ resourceRef.id }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'jhipsterSampleApplicationApp.resource.help.name' | translate"
+              jhiTranslate="jhipsterSampleApplicationApp.resource.name"
+              >Name</span
+            >
+          </dt>
+          <dd>
+            <span>{{ resourceRef.name }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'jhipsterSampleApplicationApp.resource.help.label' | translate"
+              jhiTranslate="jhipsterSampleApplicationApp.resource.label"
+              >Label</span
+            >
+          </dt>
+          <dd>
+            <span>{{ resourceRef.label }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'jhipsterSampleApplicationApp.resource.help.type' | translate"
+              jhiTranslate="jhipsterSampleApplicationApp.resource.type"
+              >Type</span
+            >
+          </dt>
+          <dd>
+            <span>{{ resourceRef.type }}</span>
+          </dd>
+          <dt><span jhiTranslate="jhipsterSampleApplicationApp.resource.projectInfo">Project Info</span></dt>
+          <dd>
+            @for (projectInfo of resourceRef.projectInfos; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/project-info', projectInfo.id, 'view']">{{ projectInfo?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+          <dt><span jhiTranslate="jhipsterSampleApplicationApp.resource.operateEnv">Operate Env</span></dt>
+          <dd>
+            @for (operateEnv of resourceRef.operateEnvs; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/operate-env', operateEnv.id, 'view']">{{ operateEnv?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/resource', resourceRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>
