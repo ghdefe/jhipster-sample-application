@@ -1,0 +1,92 @@
+
+
+
+/**
+ * 项目信息表
+ */
+entity ProjectInfo {
+    /** 项目编号 */
+    projectCode String required maxlength(200),
+    /** 项目名称 */
+    projectName String required maxlength(50),
+    /** 项目中文名 */
+    projectNameZh String maxlength(200),
+    /** 项目描述 */
+    projectDescribe String maxlength(2000),
+    /** 所属租户id */
+    tenantId Long,
+    /** 群组id */
+    groupId Long,
+    /** 删除状态（0，正常，1已删除）*/
+    delFlag Integer,
+    /** 创建人id*/
+    createById String maxlength(40),
+    /** 创建人*/
+    createByName String maxlength(40),
+    /** 创建时间*/
+    createTime ZonedDateTime,
+    /** 最后更新人id*/
+    lastModifierId String maxlength(40),
+    /** 最后更新人*/
+    lastModifierName String maxlength(40),
+    /**最后更新时间*/
+    lastModifyTime ZonedDateTime
+}
+
+
+
+
+/**
+ * 资源表
+ */
+entity Resource {
+	/** 资源名称 */
+    name String maxlength(20),
+    /** 资源标签 */
+    label String maxlength(50),
+    /** 资源类型 1-服务器节点*/
+    type Integer,
+
+}
+
+/**
+ * 环境表
+ */
+entity OperateEnv {
+ /** 环境名称 */
+ name String,
+ /** 环境类型 */
+ type String,
+ /** 环境描述 */
+ describe String
+}
+
+entity Teacher {
+	name String,
+    salary String,
+    type String,
+}
+
+entity Student {
+	name String,
+    score Integer,
+}
+
+
+
+
+
+
+
+dto * with mapstruct
+service * with serviceClass
+paginate * with pagination
+
+relationship OneToMany {
+	Teacher to Student
+}
+
+relationship ManyToMany {
+    Resource to ProjectInfo,
+    Resource to OperateEnv
+}
