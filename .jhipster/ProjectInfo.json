@@ -1,0 +1,104 @@
+{
+  "annotations": {
+    "changelogDate": "20251016085454"
+  },
+  "applications": "*",
+  "documentation": "项目信息表",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "documentation": "项目编号",
+      "fieldName": "projectCode",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "200"
+    },
+    {
+      "documentation": "项目名称",
+      "fieldName": "projectName",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "documentation": "项目中文名",
+      "fieldName": "projectNameZh",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "200"
+    },
+    {
+      "documentation": "项目描述",
+      "fieldName": "projectDescribe",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "2000"
+    },
+    {
+      "documentation": "所属租户id",
+      "fieldName": "tenantId",
+      "fieldType": "Long"
+    },
+    {
+      "documentation": "群组id",
+      "fieldName": "groupId",
+      "fieldType": "Long"
+    },
+    {
+      "documentation": "删除状态（0，正常，1已删除）",
+      "fieldName": "delFlag",
+      "fieldType": "Integer"
+    },
+    {
+      "documentation": "创建人id",
+      "fieldName": "createById",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "40"
+    },
+    {
+      "documentation": "创建人",
+      "fieldName": "createByName",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "40"
+    },
+    {
+      "documentation": "创建时间",
+      "fieldName": "createTime",
+      "fieldType": "ZonedDateTime"
+    },
+    {
+      "documentation": "最后更新人id",
+      "fieldName": "lastModifierId",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "40"
+    },
+    {
+      "documentation": "最后更新人",
+      "fieldName": "lastModifierName",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "40"
+    },
+    {
+      "documentation": "最后更新时间",
+      "fieldName": "lastModifyTime",
+      "fieldType": "ZonedDateTime"
+    }
+  ],
+  "name": "ProjectInfo",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "resource",
+      "otherEntityRelationshipName": "projectInfo",
+      "relationshipName": "resource",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

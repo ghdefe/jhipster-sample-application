@@ -8,7 +8,11 @@
       "entities": {
         "main": "Entities",
         "jhipster-needle-menu-add-entry": "JHipster will add additional entities here (do not translate!)",
-        "adminAuthority": "Authority"
+        "projectInfo": "Project Info",
+        "resource": "Resource",
+        "operateEnv": "Operate Env",
+        "teacher": "Teacher",
+        "student": "Student"
       },
       "account": {
         "main": "Account",

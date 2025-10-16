@@ -1,0 +1,171 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (projectInfo(); as projectInfoRef) {
+      <div>
+        <h2 data-cy="projectInfoDetailsHeading">
+          <span jhiTranslate="jhipsterSampleApplicationApp.projectInfo.detail.title">Project Info</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ projectInfoRef.id }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.projectCode' | translate"
+              jhiTranslate="jhipsterSampleApplicationApp.projectInfo.projectCode"
+              >Project Code</span
+            >
+          </dt>
+          <dd>
+            <span>{{ projectInfoRef.projectCode }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.projectName' | translate"
+              jhiTranslate="jhipsterSampleApplicationApp.projectInfo.projectName"
+              >Project Name</span
+            >
+          </dt>
+          <dd>
+            <span>{{ projectInfoRef.projectName }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.projectNameZh' | translate"
+              jhiTranslate="jhipsterSampleApplicationApp.projectInfo.projectNameZh"
+              >Project Name Zh</span
+            >
+          </dt>
+          <dd>
+            <span>{{ projectInfoRef.projectNameZh }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.projectDescribe' | translate"
+              jhiTranslate="jhipsterSampleApplicationApp.projectInfo.projectDescribe"
+              >Project Describe</span
+            >
+          </dt>
+          <dd>
+            <span>{{ projectInfoRef.projectDescribe }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.tenantId' | translate"
+              jhiTranslate="jhipsterSampleApplicationApp.projectInfo.tenantId"
+              >Tenant Id</span
+            >
+          </dt>
+          <dd>
+            <span>{{ projectInfoRef.tenantId }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.groupId' | translate"
+              jhiTranslate="jhipsterSampleApplicationApp.projectInfo.groupId"
+              >Group Id</span
+            >
+          </dt>
+          <dd>
+            <span>{{ projectInfoRef.groupId }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.delFlag' | translate"
+              jhiTranslate="jhipsterSampleApplicationApp.projectInfo.delFlag"
+              >Del Flag</span
+            >
+          </dt>
+          <dd>
+            <span>{{ projectInfoRef.delFlag }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.createById' | translate"
+              jhiTranslate="jhipsterSampleApplicationApp.projectInfo.createById"
+              >Create By Id</span
+            >
+          </dt>
+          <dd>
+            <span>{{ projectInfoRef.createById }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.createByName' | translate"
+              jhiTranslate="jhipsterSampleApplicationApp.projectInfo.createByName"
+              >Create By Name</span
+            >
+          </dt>
+          <dd>
+            <span>{{ projectInfoRef.createByName }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.createTime' | translate"
+              jhiTranslate="jhipsterSampleApplicationApp.projectInfo.createTime"
+              >Create Time</span
+            >
+          </dt>
+          <dd>
+            <span>{{ projectInfoRef.createTime | formatMediumDatetime }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.lastModifierId' | translate"
+              jhiTranslate="jhipsterSampleApplicationApp.projectInfo.lastModifierId"
+              >Last Modifier Id</span
+            >
+          </dt>
+          <dd>
+            <span>{{ projectInfoRef.lastModifierId }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.lastModifierName' | translate"
+              jhiTranslate="jhipsterSampleApplicationApp.projectInfo.lastModifierName"
+              >Last Modifier Name</span
+            >
+          </dt>
+          <dd>
+            <span>{{ projectInfoRef.lastModifierName }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'jhipsterSampleApplicationApp.projectInfo.help.lastModifyTime' | translate"
+              jhiTranslate="jhipsterSampleApplicationApp.projectInfo.lastModifyTime"
+              >Last Modify Time</span
+            >
+          </dt>
+          <dd>
+            <span>{{ projectInfoRef.lastModifyTime | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="jhipsterSampleApplicationApp.projectInfo.resource">Resource</span></dt>
+          <dd>
+            @for (resource of projectInfoRef.resources; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/resource', resource.id, 'view']">{{ resource?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/project-info', projectInfoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

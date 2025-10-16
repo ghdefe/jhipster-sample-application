@@ -1,0 +1,38 @@
+{
+  "annotations": {
+    "changelogDate": "20251016085456"
+  },
+  "applications": "*",
+  "documentation": "环境表",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "documentation": "环境名称",
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "环境类型",
+      "fieldName": "type",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "环境描述",
+      "fieldName": "describe",
+      "fieldType": "String"
+    }
+  ],
+  "name": "OperateEnv",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "resource",
+      "otherEntityRelationshipName": "operateEnv",
+      "relationshipName": "resource",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

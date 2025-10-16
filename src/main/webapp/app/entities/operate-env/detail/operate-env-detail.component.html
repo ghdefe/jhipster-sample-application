@@ -1,0 +1,71 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (operateEnv(); as operateEnvRef) {
+      <div>
+        <h2 data-cy="operateEnvDetailsHeading">
+          <span jhiTranslate="jhipsterSampleApplicationApp.operateEnv.detail.title">Operate Env</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ operateEnvRef.id }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'jhipsterSampleApplicationApp.operateEnv.help.name' | translate"
+              jhiTranslate="jhipsterSampleApplicationApp.operateEnv.name"
+              >Name</span
+            >
+          </dt>
+          <dd>
+            <span>{{ operateEnvRef.name }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'jhipsterSampleApplicationApp.operateEnv.help.type' | translate"
+              jhiTranslate="jhipsterSampleApplicationApp.operateEnv.type"
+              >Type</span
+            >
+          </dt>
+          <dd>
+            <span>{{ operateEnvRef.type }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'jhipsterSampleApplicationApp.operateEnv.help.describe' | translate"
+              jhiTranslate="jhipsterSampleApplicationApp.operateEnv.describe"
+              >Describe</span
+            >
+          </dt>
+          <dd>
+            <span>{{ operateEnvRef.describe }}</span>
+          </dd>
+          <dt><span jhiTranslate="jhipsterSampleApplicationApp.operateEnv.resource">Resource</span></dt>
+          <dd>
+            @for (resource of operateEnvRef.resources; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/resource', resource.id, 'view']">{{ resource?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/operate-env', operateEnvRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>
